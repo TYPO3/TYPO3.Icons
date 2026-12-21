@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [5.4.0] - 2026-12-21
+
+bab6d983 [FEATURE] Add colored icons for scheduler tasks
+c6b0ab61 [TASK] Update versions
+6797a3bf [DOCS] Mark new icons on the documentation site
+
+
 ## [5.3.0] - 2026-11-08
 
 1a193d2e [FEATURE] Add actions-life-ring
