@@ -40,3 +40,11 @@
     color: var(--text-secondary);
     background-color: var(--surface-inset);
 }
+// The other corner, so that an icon can carry both badges.
+.icongrid-item-badge--new {
+    right: auto;
+    left: 0;
+    border-radius: var(--radius-card) 0;
+    color: var(--text-on-accent);
+    background-color: var(--accent);
+}

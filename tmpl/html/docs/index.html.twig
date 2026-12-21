@@ -40,6 +40,11 @@
                             iconSpinning: category.rendering.spinning
                         } -%}
                     {%- endif -%}
+                    {%- if icon._newUntil is not null -%}
+                        {#- Hidden from the accessibility tree: text in the link becomes its
+                            name in place of the identifier. The icon page says it in words. -#}
+                        <span class="icongrid-item-badge icongrid-item-badge--new" data-new-until="{{ icon._newUntil }}" aria-hidden="true">New</span>
+                    {%- endif -%}
                     {%- if icon._meta.bidi -%}
                         <span class="icongrid-item-badge" title="BiDi support - flips in RTL">BiDi</span>
                     {%- endif -%}

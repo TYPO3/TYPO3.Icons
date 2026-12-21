@@ -55,6 +55,12 @@
         </p>
         {{ makros.codeblock('git push origin main --tags', 'bash') }}
         <p>
+            Then write the new version into the metadata and commit the result. The site reads it to show
+            which release introduced an icon. The site marks an icon as new until three months after that
+            release.
+        </p>
+        {{ makros.codeblock('npm run version-build', 'bash') }}
+        <p>
             The tag starts the release workflow. It first runs the same build as CI: stylelint, a fresh
             build of the icons and the check that the result matches the committed <code>dist</code>
             folder. Once the build has passed, the workflow checks that the tag matches the package version
