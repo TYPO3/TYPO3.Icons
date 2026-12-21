@@ -72,12 +72,27 @@ async function drawShowcase(list) {
     }
 }
 
-// Inplace Search and BiDi Filter
+// The build marks what is new on the day it runs, and the site can stay online
+// for months after that. So the browser removes each mark when its time is up.
+// An empty date belongs to an icon without a release and does not expire.
+function removeExpiredNewMarks() {
+    let today = new Date().toISOString().slice(0, 10);
+
+    for (let mark of document.querySelectorAll('[data-new-until]')) {
+        if (mark.dataset.newUntil && mark.dataset.newUntil <= today) {
+            mark.remove();
+        }
+    }
+}
+
+// Inplace Search, New Filter and BiDi Filter
 //
 // The controls are Soul elements: `sds-field` says what was typed with
 // `sds-input`, `sds-checkbox` says what was ticked with `sds-change`. Both
 // carry their value in `detail`, so nothing here reads into a shadow root.
 document.addEventListener("DOMContentLoaded", () => {
+    removeExpiredNewMarks();
+
     let showcase = document.querySelector('[data-showcase]');
 
     if (showcase) {
@@ -151,6 +166,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     let search = document.getElementById('search');
+    let newFilter = document.getElementById('newFilter');
     let bidiFilter = document.getElementById('bidiFilter');
     let iconList = document.getElementById('iconlist');
 
@@ -159,6 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     let searchWords = [];
+    let showNewOnly = false;
     let showBidiOnly = false;
 
     function filterIcons() {
@@ -176,8 +193,11 @@ document.addEventListener("DOMContentLoaded", () => {
             // Check BiDi filter
             let matchesBidi = !showBidiOnly || isBidi;
 
-            // Show icon if it matches both filters
-            if (matchesSearch && matchesBidi) {
+            // Check New filter
+            let matchesNew = !showNewOnly || icon.querySelector('[data-new-until]') !== null;
+
+            // Show icon if it matches all filters
+            if (matchesSearch && matchesNew && matchesBidi) {
                 icon.style.display = 'flex';
             } else {
                 icon.style.display = 'none';
@@ -189,6 +209,17 @@ document.addEventListener("DOMContentLoaded", () => {
         searchWords = String(event.detail ?? '').toLowerCase().split(/\s+/).filter(Boolean);
         filterIcons();
     });
+
+    // A filter that can only empty the list is no help, so a category without
+    // new icons does not offer it.
+    if (newFilter && !iconList.querySelector('[data-new-until]')) {
+        newFilter.remove();
+    } else if (newFilter) {
+        newFilter.addEventListener('sds-change', (event) => {
+            showNewOnly = Boolean(event.detail);
+            filterIcons();
+        });
+    }
 
     if (bidiFilter) {
         bidiFilter.addEventListener('sds-change', (event) => {

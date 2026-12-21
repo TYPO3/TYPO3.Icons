@@ -16,6 +16,12 @@
                     <sds-badge tone="accent" label="BiDi"></sds-badge>
                 </div>
             {%- endif -%}
+            {%- if icon._newUntil is not null -%}
+                <div class="docs-fact" data-new-until="{{ icon._newUntil }}">
+                    <sds-badge tone="accent" label="New"></sds-badge>
+                    {%- if icon._newUntil == '' %} Not released yet{% endif -%}
+                </div>
+            {%- endif -%}
             {%- if icon._meta.changes|length > 0 -%}
                 <div class="docs-fact">Introduced in <a href="https://github.com/TYPO3/TYPO3.Icons/releases/tag/v{{ icon._meta.changes.0 }}" target="_blank" rel="noopener">v{{ icon._meta.changes.0 }}</a></div>
                 {%- set available = false -%}

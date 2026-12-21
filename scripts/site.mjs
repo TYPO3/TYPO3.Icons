@@ -8,6 +8,7 @@ import { buildNav, escapeSvg, getCategories, loadIcons } from './lib/data.mjs';
 import { compileCss } from './lib/css.mjs';
 import { showcase } from './lib/categories.mjs';
 import { pages } from './lib/pages.mjs';
+import { getNewUntil, getReleaseDates } from './lib/novelty.mjs';
 
 const pkg = JSON.parse(fs.readFileSync('./package.json', 'utf8'));
 
@@ -110,9 +111,16 @@ export async function siteBuild() {
     // somebody adds an icon.
     const grids = {};
     const icons = {};
+    const releaseDates = getReleaseDates();
     for (const { meta, ...icon } of Object.values(loadIcons())) {
         const iconContent = fs.readFileSync(path.join(options.dist, icon.svg), 'utf8');
-        icons[icon.identifier] = { ...icon, _meta: meta, _inline: iconContent, _inlineEscaped: escapeSvg(iconContent) };
+        icons[icon.identifier] = {
+            ...icon,
+            _meta: meta,
+            _newUntil: getNewUntil(meta.changes, releaseDates),
+            _inline: iconContent,
+            _inlineEscaped: escapeSvg(iconContent),
+        };
         const viewBox = /viewBox="[-\d.]+ [-\d.]+ ([\d.]+) /.exec(iconContent);
         const grid = viewBox ? viewBox[1] : 'unknown';
         grids[grid] = (grids[grid] ?? 0) + 1;
