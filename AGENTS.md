@@ -43,7 +43,8 @@ same commit. Never edit `dist/` by hand.
    extensions use the identifiers as an API: keep them stable. If you must
    rename one, keep the old name as an `alias` of the new icon.
 2. Add `src/<category>/<category>-<name>.svg`. The identifier must start with
-   its category.
+   its category. The name says what the icon shows, not what it is for. If the
+   icon adds to an existing motif, extend the name of that icon.
 3. Add `meta/<category>/<identifier>.yaml`:
 
    ```yaml
@@ -81,8 +82,17 @@ Follow the existing icons of the same category. `guide-drawing` and
   1px outlines), 11px for overlays, 32px for the Install Tool, 64px for
   modules, avatar and file folders.
 - Every horizontal and vertical edge, and every horizontal or vertical
-  extreme of a curve, lies on a whole pixel. Check again the geometry that you
-  copy from another icon.
+  extreme of a curve, lies on a whole pixel. So do the ends and corners of a
+  diagonal.
+- If an existing icon has the motif, copy its paths 1:1. You can change the
+  colour, move the shape by whole pixels and add parts. Do not redraw, scale
+  or correct the copy, also when the original is off the grid. Correct the
+  original and its copies together, in a separate change.
+- If the copy does not fit at its size, draw the motif new, on the grid.
+- A shape in front hides the shape behind it. Do not draw a darker area where
+  two shapes meet: it looks like transparency.
+- Do not draw a badge into an icon. The backend puts its overlays on the
+  bottom right.
 - Corners: convex 0.5px, acute (arrowheads) 0.25px, concave and the ends of
   1px lines sharp. Families keep their own radius (windows: 1px).
 - Module icons: 64px canvas, 12px protective space, 4px strokes. Primary
